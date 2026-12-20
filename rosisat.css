@@ -1,0 +1,89 @@
+/* Shared with the project index. */
+.menu-button { color:var(--ink) }
+.project-pairs { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.project-pairs .project-card-image { aspect-ratio:1.35; min-width:0; overflow:hidden }
+.project-pairs .project-card-image img { min-height:0 }
+.project-pairs .project-card-copy { display:flex; flex-direction:column; align-items:flex-start }
+.project-pairs .project-meta { width:100% }
+.project-pairs .card-link { margin-top:auto }
+.project-pairs .project-card h3 { font-size:clamp(32px,8.6vw,52px) }
+.project-pairs [href="research.html"] img { object-fit:contain; background:white; padding-bottom:49px }
+.project-pairs [href="minerva.html"] img { object-position:center 53% }
+.drafting {
+  position:relative;
+  background-color:#10212b;
+  background-image:linear-gradient(#74d2ed0e 1px,transparent 1px),
+    linear-gradient(90deg,#74d2ed0e 1px,transparent 1px),
+    radial-gradient(ellipse at center,#365667 0%,#0c1b25 73%);
+  background-size:34px 34px,34px 34px,auto;
+}
+.drafting::before,.drafting::after {
+  content:""; width:17px; height:17px; position:absolute; pointer-events:none;
+  border:solid #74d2ed; opacity:.8;
+}
+.drafting::before { top:12px; left:12px; border-width:1px 0 0 1px }
+.drafting::after { right:12px; bottom:12px; border-width:0 1px 1px 0 }
+.project-pairs .rosi-card img,.rosi .spacecraft img {
+  object-fit:contain; border:0; padding:5% 7%; filter:drop-shadow(0 12px 12px #0005);
+}
+.project-pairs .rosi-card img { padding:4% 5% 9% }
+.rosi { --ice:#74d2ed }
+.rosi .project-hero { align-items:center; padding-block:clamp(44px,5vw,80px) }
+.rosi .project-hero h1 { font-size:clamp(48px,8.3vw,110px); text-transform:none; letter-spacing:-.06em }
+.rosi .project-hero strong { color:#fff; white-space:nowrap }
+.rosi .project-hero .button-row { flex-wrap:wrap; gap:18px }
+.rosi .spacecraft img { aspect-ratio:1.08; height:auto }
+.rosi .drafting a,.cad-pair figure > a,.dipole > a { display:block }
+.rosi .project-hero > *,.project-pairs .project-card { min-width:0 }
+.rosi .section-layout h2 { overflow-wrap:break-word }
+.rosi figure { margin:0 }
+.rosi figcaption {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  font:11px/1.6 var(--mono); color:#b4c7ce; text-transform:uppercase; margin-top:12px;
+}
+.rosi figcaption a,.rosi .text-link { color:var(--ice) }
+.rosi a:focus-visible,.rosi video:focus-visible { outline:3px solid var(--lime); outline-offset:4px }
+.rosi .section-layout { grid-template-columns:175px minmax(0,1fr) }
+.rosi .section-layout h2 { max-width:840px; font-size:clamp(27px,4.3vw,58px); line-height:1.03; letter-spacing:-.055em }
+.rosi .body-copy { max-width:74ch; font-size:16px }
+.rosi .movie,.rosi .dipole,.rosi .cad-pair { margin:32px 0 }
+.rosi video { display:block; width:100%; height:auto; background:white; aspect-ratio:27/13; object-fit:contain }
+.samples { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border:1px solid var(--line) }
+.samples a { padding:16px 6px; text-align:center; box-shadow:inset 1px 0 var(--line); font-variant-numeric:tabular-nums }
+.samples a:first-child { box-shadow:none }
+.samples span { font:11px var(--mono); text-transform:uppercase; color:#acc5d1 }
+.samples strong { display:block; font-size:clamp(17px,2vw,26px); letter-spacing:-.04em }
+.samples a:hover,.samples a:focus-visible,.samples [aria-current] { background:#172d39; color:var(--ice); border-bottom:2px solid var(--lime); padding-bottom:14px }
+.hint { color:#a2b5bf; font-size:13px; margin:12px 0 26px }
+.cad-pair { display:grid; grid-template-columns:1.1fr 1fr; gap:18px }
+.cad-pair img { width:100%; height:clamp(340px,36vw,470px); background:white; object-fit:contain }
+.rosi .dipole img { width:100%; height:auto; object-fit:contain }
+.rosi h3 { margin:54px 0 14px; font-size:clamp(24px,3vw,36px); letter-spacing:-.04em; line-height:1.2 }
+.rosi table { width:100%; border-collapse:collapse; margin:28px 0; font-size:clamp(12px,1.4vw,16px) }
+.rosi caption { text-align:left; color:#acbdc7; margin-bottom:12px; font-size:13px }
+.rosi th,.rosi td { text-align:right; padding:14px 6px; border-bottom:1px solid var(--line) }
+.rosi th:first-child { text-align:left; padding-left:0 }
+.rosi tbody th { font-weight:500 }
+.rosi thead { color:var(--ice); background:var(--white) }
+.rosi td { white-space:nowrap; font-family:var(--mono) }
+@media (max-width:800px) {
+  .project-pairs,.cad-pair { grid-template-columns:minmax(0,1fr) }
+  .project-pairs .rosi-card img { padding-bottom:14% }
+  .rosi .project-hero h1 { font-size:clamp(52px,16vw,90px) }
+  .rosi .cad-pair img { height:auto }
+  .rosi .body-copy { font-size:15px }
+  .rosi .section-layout h2 { font-size:clamp(25px,7.5vw,42px) }
+}
+@media (max-width:540px) {
+  .samples { grid-template-columns:repeat(5,1fr) }
+  .samples a { padding-inline:0 }
+  .samples span { font-size:clamp(9px,2.6vw,11px) }
+  .samples strong { font-size:clamp(11px,3.3vw,16px) }
+  .rosi th,.rosi td { padding-inline:3px }
+  .rosi figcaption { font-size:10px }
+  .project-pairs .project-card-copy { padding:22px 18px }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .project-pairs .project-card:hover { transform:none }
+}
