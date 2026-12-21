@@ -1,2 +1,28 @@
-/* Minerva case study gallery */
-.minerva-case-study{grid-column:1 / 13;margin-top:10vh;border-top:1px solid var(--line);padding-top:8vh}.case-study-heading{display:grid;grid-template-columns:3fr 4fr 3fr;gap:2.2vw;align-items:start;margin-bottom:7vh}.case-study-heading h3{font-size:clamp(36px,4.2vw,64px);line-height:.98;letter-spacing:-.07em;margin:0}.case-study-heading h3 em{font-family:var(--serif);font-weight:400}.case-study-heading .body-copy{margin:0}.case-study-hero{height:min(68vh,720px);position:relative;margin-bottom:2.2vw}.case-study-hero img{filter:saturate(.8)}.case-study-hero span{position:absolute;left:18px;bottom:18px;padding:8px 10px;background:var(--lime);font:500 10px var(--mono);text-transform:uppercase}.case-study-duo{display:grid;grid-template-columns:1fr 1fr;gap:2.2vw;margin-bottom:12vh}.case-study-duo figure,.shell-strip figure{margin:0}.case-study-duo img{height:440px}.case-study-duo figcaption,.shell-strip figcaption{font:10px var(--mono);text-transform:uppercase;color:var(--muted);padding-top:10px}.case-study-block{display:grid;grid-template-columns:3fr 7fr;gap:5vw;align-items:start;border-top:1px solid var(--line);padding:8vh 0 11vh}.case-study-block h4{font-size:clamp(28px,3vw,45px);line-height:1;letter-spacing:-.06em;margin:14px 0 20px}.case-study-block .body-copy{font-size:13px}.case-study-image-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}.case-study-image-pair img{height:390px;background:#d8d6ce}.shell-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw}.shell-strip img{height:300px;background:#deddd7}.analysis-block{padding-bottom:2vh}.analysis-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}.analysis-grid img{height:250px;background:#deddd7;object-fit:contain}.detail-dark .case-study-heading .body-copy,.detail-dark .case-study-block .body-copy{color:#bfc1ca}@media(max-width:800px){.minerva-case-study{margin-top:70px;padding-top:60px}.case-study-heading{display:block;margin-left:13vw;margin-bottom:50px}.case-study-heading h3{margin:18px 0 20px;font-size:13vw}.case-study-hero{height:60vh}.case-study-duo{display:block;margin-left:13vw;width:87vw;margin-bottom:75px}.case-study-duo figure+figure{margin-top:30px}.case-study-duo img{height:300px}.case-study-block{display:block;margin-left:13vw;width:87vw;padding:55px 0 70px}.case-study-image-pair{margin-top:35px}.case-study-image-pair img{height:240px}.shell-strip{margin-top:35px}.shell-strip img{height:190px}.analysis-grid{margin-top:35px}.analysis-grid img{height:160px}}
+.shell-layout{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);align-items:center;gap:clamp(28px,6vw,96px)}
+.shell-copy h2{font:700 clamp(40px,5.2vw,72px)/.98 var(--sans);letter-spacing:-.065em;margin:24px 0;text-transform:uppercase}
+.shell-copy h2 em{display:block;color:#74d2ed;font-style:normal}
+.shell-copy .body-copy{max-width:46ch;margin:16px 0;font-size:clamp(15px,1.18vw,18px)}
+.drawing-links{display:flex;flex-wrap:wrap;gap:15px 22px;margin-top:32px}
+.drawing-links a,.early summary{font:400 12px/1.6 var(--mono);color:#85d9f1}
+.drawing-links a{border-bottom:1px solid #456b79;padding-bottom:3px}
+.drawing-links a:hover,.early summary:hover{color:white}
+.shell-layout .orbit{height:clamp(480px,46vw,625px);min-height:0;--pad:16px;background:radial-gradient(ellipse at 54% 48%,#395364,#142637 66%,#0f1c27);border:1px solid var(--line)}
+.shell-layout .orbit-frame{top:12px}
+.shell-layout .orbit-frame img.is-stack{height:100%;width:calc(100% - 24px);background:white}
+.shell-layout .orbit-choices button{font-size:13px}
+.early{border-block:1px solid var(--line);margin-top:40px}
+.early summary{cursor:pointer;padding:18px 2px;text-transform:uppercase;letter-spacing:.06em}
+.early .image-grid{margin:10px 0 24px}
+.early img{aspect-ratio:4/3;object-fit:contain;background:#101e28}
+.project-hero figure img,.wide-image img,.image-grid img[src$=".png"]{object-fit:contain;height:auto;aspect-ratio:auto;max-height:none}
+.project-hero h1{font-size:clamp(49px,8vw,110px)}
+@media(max-width:800px){
+ .shell-layout{grid-template-columns:1fr}
+ .shell-copy h2{font-size:clamp(38px,9vw,60px)}
+ .shell-copy .body-copy{max-width:unset}
+ .shell-layout .orbit{height:clamp(400px,112vw,580px)}
+ .project-hero h1{font-size:clamp(52px,15vw,100px)}
+}
+@media(max-width:380px){
+ .shell-layout .orbit-choices button{font-size:12px}
+}

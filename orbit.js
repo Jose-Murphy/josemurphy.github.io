@@ -11,18 +11,27 @@
   const choices = root.querySelectorAll('[data-view]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fallback = {sat:'ROSISat with the electronics visible through its frame',board:'Two wound rods and a square coil on the magnetorquer board',stack:'Exploded view of the ROSISat frame and electronics stack'};
+  const stillViews = {
+    stack:['assets/cad-stack.webp','Exploded view'],
+    iso:['assets/minerva-shell-v3-assembly.png','Isometric view'],
+    exploded:['assets/minerva-shell-v3-exploded.png','Exploded view']
+  };
+  fallback.shell='Minerva payload shell with internal electronics, batteries and antenna';
+  fallback.iso='Isometric view of Minerva’s assembled payload';
+  fallback.exploded='Exploded view of the panels, electronics trays, batteries and antenna';
+  const first = choices[0].dataset.view;
   const count=72, size=720, path='assets/rotation/';
   const cache=new Map();
   const wrap = n => ((n%count)+count)%count;
-  let view='sat',angle=0,ready=true,visible=true,auto=!reduced.matches && !navigator.connection?.saveData;
+  let view=first,angle=0,ready=true,visible=true,auto=!reduced.matches && !navigator.connection?.saveData;
   let pointer=null, timer=0, generation=0, failed=false;
   function update(){
-    const fixed=view==='stack';
+    const fixed=!!stillViews[view];
     play.disabled=reset.disabled=fixed || failed;
     play.classList.toggle('paused',!auto || fixed || failed);
     play.setAttribute('aria-label',auto&&!fixed&&!failed?'Pause rotation':'Play rotation');
     play.title=play.getAttribute('aria-label');
-    const hint=failed?'Still image':fixed?'Exploded view':pointer?'Rotating':ready?'Drag to rotate':'Loading view';
+    const hint=failed?'Still image':fixed?stillViews[view][1]:pointer?'Rotating':ready?'Drag to rotate':'Loading view';
     if(message.textContent!==hint)message.textContent=hint;
     clearTimeout(timer);
     if(!fixed && !failed && ready && !pointer && auto && visible && !document.hidden){
@@ -48,7 +57,7 @@
     return entry;
   }
   async function show(step){
-    if(view==='stack'||failed)return;
+    if(!!stillViews[view]||failed)return;
     const n=wrap(step),id=++generation;
     angle=n;
     ready=false;
@@ -77,17 +86,17 @@
     pointer=null;angle=0;view=next;failed=false;ready=true;
     cache.clear();
     canvas.hidden=true;
-    still.src=view==='stack'?'assets/cad-stack.webp':path+view+'.webp';
+    still.src=stillViews[view]?.[0] || path+view+'.webp';
     still.alt=fallback[view];
-    still.classList.toggle('is-stack',view==='stack');
+    still.classList.toggle('is-stack',!!stillViews[view]);
     still.hidden=false;
     choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-    if(view==='stack'){
+    if(!!stillViews[view]){
       ['tabindex','role','aria-label','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext'].forEach(k=>frame.removeAttribute(k));
     }else{
       frame.tabIndex=0;
       frame.setAttribute('role','slider');
-      frame.setAttribute('aria-label',(view==='board'?'Magnetorquer board':'ROSISat')+' rotation. Use left or right arrow keys.');
+      frame.setAttribute('aria-label',(view==='shell'?'Minerva payload':view==='board'?'Magnetorquer board':'ROSISat')+' rotation. Use left or right arrow keys.');
       frame.setAttribute('aria-valuemin','0');
       frame.setAttribute('aria-valuemax','355');
       frame.setAttribute('aria-valuenow','0');
@@ -97,7 +106,7 @@
     update();
   }
   frame.addEventListener('pointerdown',e=>{
-    if(view==='stack'||failed||!e.isPrimary||e.button!==0)return;
+    if(!!stillViews[view]||failed||!e.isPrimary||e.button!==0)return;
     pointer={id:e.pointerId,start:e.clientX,initial:angle};
     frame.setPointerCapture(e.pointerId);
     update();
@@ -114,7 +123,7 @@
   }
   ['pointerup','pointercancel','lostpointercapture'].forEach(k=>frame.addEventListener(k,release));
   frame.addEventListener('keydown',e=>{
-    if(view==='stack'||failed)return;
+    if(!!stillViews[view]||failed)return;
     const next={ArrowRight:angle+1,ArrowLeft:angle-1,ArrowDown:angle-1,ArrowUp:angle+1,Home:0,End:71,PageUp:angle+9,PageDown:angle-9};
     if(!Object.hasOwnProperty.call(next,e.key))return;
     e.preventDefault();auto=false;show(next[e.key]);update();
@@ -132,5 +141,5 @@
   document.addEventListener('visibilitychange',update);
   reduced.addEventListener?.('change',()=>{if(reduced.matches){auto=false;update()}});
   root.querySelector('.orbit-tools').hidden=false;
-  choose('sat');
+  choose(first);
 })();
