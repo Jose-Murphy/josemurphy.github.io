@@ -25,6 +25,7 @@ header,nav,.pill,.sectionhead,.links,.more,.base{display:flex;align-items:center
 header{height:var(--bar);justify-content:space-between;position:relative;z-index:5;border-bottom:1px solid #ffffff30}
 .logo{display:flex;align-items:center;padding:10px 0}
 .logo svg{width:63px;height:32px}
+.menu{display:none}
 nav{gap:clamp(28px,3.4vw,55px);position:absolute;left:50%;transform:translateX(-50%);font-size:15px}
 nav svg{width:16px;height:16px;margin:-3px 0 0 2px}
 nav a:hover,.links a:hover,.base a:hover{color:#8cbbff}
@@ -93,7 +94,7 @@ footer p:not(.eyebrow){color:#b7c7e2}
  .wrap{width:88%}
  .logo svg{width:51px;height:27px}
  header{gap:20px}
- .menu{order:3;padding:12px 0;font-size:14px}
+ .menu{display:inline-flex;order:3;padding:12px 0;font-size:14px}
  .contact{margin-left:auto;font-size:13px;padding:9px 15px;gap:12px}
  nav{top:100%;background:#07101f;flex-direction:column;width:114%;gap:0;padding:8px 6% 20px;box-shadow:0 35px 35px #0005;align-items:stretch}
  nav a{padding:14px 0;border-bottom:1px solid #fff2}

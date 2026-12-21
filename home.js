@@ -5,7 +5,13 @@ function toggleNav(open) {
   menu.textContent=open ? 'Close' : 'Menu';
   menu.setAttribute('aria-expanded',String(open));
 }
-menu.hidden=false;
+const compact = window.matchMedia('(max-width: 740px)');
+function syncMenu() {
+  menu.hidden = !compact.matches;
+  toggleNav(false);
+}
+syncMenu();
+compact.addEventListener('change',syncMenu);
 menu.addEventListener('click',()=>toggleNav(!nav.classList.contains('open')));
 document.addEventListener('click',e=>{
   if (!menu.contains(e.target)) toggleNav(false);
