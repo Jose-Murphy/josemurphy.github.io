@@ -39,7 +39,7 @@ nav a:hover,.links a:hover,.base a:hover{color:#8cbbff}
 .eyebrow::before{content:"";width:36px;height:2px;background:#4088ff}
 .intro .eyebrow{color:#c9dcfb;letter-spacing:.16em}
 h1{font-size:clamp(92px,9.9vw,178px);line-height:.96;margin:.19em 0 .24em -.045em;letter-spacing:-.075em}
-.bio{font-size:clamp(17px,1.45vw,24px);line-height:1.55;color:#c4cddb;max-width:22.5em;letter-spacing:-.015em}
+.bio{font-size:clamp(17px,1.45vw,24px);line-height:1.55;color:#c4cddb;max-width:22.5em;letter-spacing:-.015em;text-wrap:balance}
 .blue{background:var(--blue);margin-top:clamp(26px,2.7vw,46px);gap:32px;padding:17px 25px}
 .blue:hover{background:#377bff}
 .work{padding:clamp(66px,8vw,132px) 0 2vw}
@@ -58,7 +58,8 @@ article,.about{display:grid;align-items:center;grid-template-columns:1.28fr 1fr;
 .apparatus img,.graph img{object-fit:contain}
 .apparatus img{padding:3%;filter:drop-shadow(0 14px 20px #0006)}
 .graph img{padding:3%}
-.detail .eyebrow{color:#1953b9}
+.detail .eyebrow{color:#1953b9;text-wrap:balance}
+.detail .eyebrow::before{flex:none}
 .detail p:not(.eyebrow),.about p,footer p:not(.eyebrow){max-width:37em;color:#424d5e;font-size:clamp(16px,1.25vw,22px)}
 dl{display:flex;gap:10%;margin-top:28px}
 dt{font-size:10px;color:#445370}

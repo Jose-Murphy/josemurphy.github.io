@@ -3,17 +3,38 @@
 .shell-copy h2 em{display:block;color:#74d2ed;font-style:normal}
 .shell-copy .body-copy{max-width:46ch;margin:16px 0;font-size:clamp(15px,1.18vw,18px)}
 .drawing-links{display:flex;flex-wrap:wrap;gap:15px 22px;margin-top:32px}
-.drawing-links a,.early summary{font:400 12px/1.6 var(--mono);color:#85d9f1}
+.drawing-links a{font:400 12px/1.6 var(--mono);color:#85d9f1}
 .drawing-links a{border-bottom:1px solid #456b79;padding-bottom:3px}
-.drawing-links a:hover,.early summary:hover{color:white}
+.drawing-links a:hover{color:white}
+.project-hero .button-row{flex-wrap:wrap}
 .shell-layout .orbit{height:clamp(480px,46vw,625px);min-height:0;--pad:16px;background:radial-gradient(ellipse at 54% 48%,#395364,#142637 66%,#0f1c27);border:1px solid var(--line)}
 .shell-layout .orbit-frame{top:12px}
 .shell-layout .orbit-frame img.is-stack{height:100%;width:calc(100% - 24px);background:white}
 .shell-layout .orbit-choices button{font-size:13px}
-.early{border-block:1px solid var(--line);margin-top:40px}
-.early summary{cursor:pointer;padding:18px 2px;text-transform:uppercase;letter-spacing:.06em}
-.early .image-grid{margin:10px 0 24px}
-.early img{aspect-ratio:4/3;object-fit:contain;background:#101e28}
+.early{border-top:1px solid var(--line);margin-top:48px;padding-top:40px}
+.early h3{margin-top:0;font-weight:400}
+.early .image-grid{margin:0;max-width:800px;min-width:0}
+.early img{aspect-ratio:3/4;object-fit:contain;background:#101e28}
+.launch-grid{display:grid;grid-template-columns:minmax(0,4fr) repeat(2,minmax(0,3fr));gap:18px;margin-top:40px}
+.launch-grid figure{margin:0}
+.launch-grid a,.launch-grid video{display:block}
+.launch-grid video,.launch-grid img{width:100%;height:auto;object-fit:contain;background:#091118;border:1px solid #314b58}
+.launch-grid video{aspect-ratio:9/16}
+.launch-grid img{aspect-ratio:3/4}
+.launch-grid figcaption,.early figcaption,#flights .wide-image figcaption{margin-top:10px;font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.055em;color:#b5c4c9}
+.launch-grid figcaption{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.launch-grid figcaption span{color:#74d2ed}
+#flights .wide-image{max-width:945px;margin-left:auto}
+@media(max-width:800px){
+ .launch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .launch-grid figure:first-child{grid-column:1/-1}
+ .launch-grid img{max-height:72vh}
+ .early .image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .launch-grid,.early .image-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+ .launch-grid video{max-height:78vh}
+}
 .project-hero figure img,.wide-image img,.image-grid img[src$=".png"]{object-fit:contain;height:auto;aspect-ratio:auto;max-height:none}
 .project-hero h1{font-size:clamp(49px,8vw,110px)}
 @media(max-width:800px){
